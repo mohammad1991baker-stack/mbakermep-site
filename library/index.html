@@ -74,7 +74,7 @@
   <!-- public catalogue -->
   <section id="catalog" hidden style="margin-top:34px">
     <h2><span class="en">Books in the library</span><span class="ar">الكتب الموجودة بالمكتبة</span></h2>
-    <p class="muted"><span class="en">One subscription opens all of them. Open a book to see its chapters; you can try 2 chapters free.</span><span class="ar">اشتراك واحد بيفتحهم كلهم. افتح أي كتاب لتشوف فصوله، وبتقدر تجرّب فصلين مجاناً.</span></p>
+    <p class="muted"><span class="en">One subscription opens all of them. Open a book to see its chapters, or read its first chapter free without an account.</span><span class="ar">اشتراك واحد بيفتحهم كلهم. افتح أي كتاب لتشوف فصوله، أو اقرأ الفصل الأول منه ببلاش وبدون حساب.</span></p>
     <div id="catList" class="books"></div>
   </section>
 
@@ -190,7 +190,10 @@
       d.appendChild(sm);
       const ol = document.createElement("ol"); ol.style.cssText = "margin:10px 0 0;padding-inline-start:20px;font-size:14px;line-height:1.6";
       toc.forEach(function (c) { const li = document.createElement("li"); li.textContent = c.t; ol.appendChild(li); });
-      d.appendChild(ol); box.appendChild(d);
+      d.appendChild(ol);
+      const a = document.createElement("a"); a.className = "btn ghost small"; a.style.cssText = "margin-top:10px;align-self:flex-start";
+      a.href = "/library/read.html?b=" + encodeURIComponent(b.slug) + "&preview=1"; a.textContent = LIBT("Read a free sample", "تصفّح عينة مجانية");
+      d.appendChild(a); box.appendChild(d);
     });
   }
 
