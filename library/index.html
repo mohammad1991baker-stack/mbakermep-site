@@ -67,7 +67,7 @@
       <div class="row">
         <a class="btn" id="buyBtn" href="#"><span class="en">Subscribe</span><span class="ar">اشترك</span></a>
       </div>
-      <p class="muted"><span class="en">Card payment online, or bank transfer / CliQ in Jordan: send a message and your account is activated by hand.</span><span class="ar">الدفع بالبطاقة أونلاين، أو تحويل بنكي / CliQ بالأردن: ابعت رسالة وبيتفعّل حسابك يدوياً.</span></p>
+      <p class="muted"><span class="en">Pay by CliQ to the alias <b dir="ltr">MYAB1991</b>, then press Subscribe to send me the transfer receipt and your account email on WhatsApp. Your account is activated as soon as the transfer arrives. Card payment is coming soon.</span><span class="ar">حوّل عن طريق CliQ على الاسم المستعار <b dir="ltr">MYAB1991</b>، وبعدين اكبس «اشترك» وابعتلي صورة الحوالة وإيميل حسابك على واتساب. بيتفعّل حسابك أول ما توصل الحوالة. الدفع بالبطاقة قريباً.</span></p>
     </div>
   </section>
 
@@ -89,7 +89,12 @@
 <script>
 (async function () {
   document.getElementById("price").textContent = LIB.PRICE;
-  ["buyBtn", "buyBtn2"].forEach(function (id) { document.getElementById(id).href = LIB.BUY_URL; });
+  function setBuy(email) {
+    const t = LIBT("Hello, I would like to subscribe to the library (" + LIB.PRICE + " / year). I paid by CliQ to MYAB1991 (receipt attached)." + (email ? " My account email: " + email : ""),
+                   "مرحبا، بدي أشترك بالمكتبة (" + LIB.PRICE + " سنوياً). حوّلت عن طريق CliQ على MYAB1991 (صورة الحوالة مرفقة)." + (email ? " إيميل حسابي: " + email : ""));
+    ["buyBtn", "buyBtn2"].forEach(function (id) { const a = document.getElementById(id); a.href = "https://wa.me/" + LIB.WHATSAPP + "?text=" + encodeURIComponent(t); a.target = "_blank"; a.rel = "noopener"; });
+  }
+  setBuy("");
   if (LIB.SUPABASE_URL.indexOf("__") === 0) { document.getElementById("setup").hidden = false; return; }
   const sb = libClient();
 
@@ -98,10 +103,11 @@
     document.getElementById("outView").hidden = !!session;
     document.getElementById("inView").hidden = !session;
     document.getElementById("outBtn").hidden = !session;
-    if (!session) return;
+    if (!session) { setBuy(""); return; }
     const nx = new URLSearchParams(location.search).get("next");
     if (nx && /^\/library\//.test(nx)) { location.href = nx; return; }
     const email = session.user.email.toLowerCase();
+    setBuy(email);
     document.getElementById("who").textContent = email;
     const isAdmin = email === LIB.ADMIN_EMAIL;
     document.getElementById("adminLink").hidden = !isAdmin;
