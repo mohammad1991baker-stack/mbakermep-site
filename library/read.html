@@ -75,7 +75,7 @@
   // free sample: the first chapter of the book, open to everyone, no account needed
   if (previewMode) {
     const bar = $("trialBar"), cta = () => {
-      bar.innerHTML = "<span>" + T("Free sample: the first chapter", "عينة مجانية: الفصل الأول") + "</span>" +
+      bar.innerHTML = "<span>" + T("Free sample: the first pages", "عينة مجانية: أول الصفحات") + "</span>" +
         "<a href='/library/#trial'>" + T("Try 2 chapters free", "جرّب فصلين مجاناً") + "</a>" +
         "<a href='/library/#subscribe'>" + T("Subscribe · " + LIB.PRICE + " / year", "اشترك — " + LIB.PRICE + " سنوياً") + "</a>";
       bar.hidden = false; };
@@ -87,7 +87,27 @@
       const r = await fetch(LIB.SUPABASE_URL + "/storage/v1/object/library/preview/" + encodeURIComponent(slug) + "/" + plang + ".html.gz", { headers: { apikey: LIB.SUPABASE_ANON_KEY, Authorization: "Bearer " + LIB.SUPABASE_ANON_KEY }, cache: "no-store" });
       if (!r.ok) return show("<p>" + T("The sample for this book is not ready yet.", "العينة لهالكتاب لسا مش جاهزة.") + "</p>" + backBtn);
       const html = await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).text();
+      frame.onload = () => limitSample();
       frame.src = URL.createObjectURL(new Blob([html], { type: "text/html" })); frame.hidden = false; state.hidden = true;
+    }
+    // only the first pages: keep the first sections, and stop scrolling after about three screens
+    function limitSample() {
+      try {
+        const d = frame.contentDocument, w = frame.contentWindow;
+        d.querySelectorAll("article.chapter").forEach(a => a.querySelectorAll("section.s").forEach((x, i) => { if (i >= 3) x.remove(); }));
+        d.querySelectorAll(".ffsnav").forEach(x => x.remove());
+        const end = d.createElement("div");
+        end.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99999;padding:18px 16px 22px;text-align:center;font:500 15px/1.6 system-ui,sans-serif;color:#1D2232;background:linear-gradient(rgba(251,248,242,0),#FBF8F2 35%);display:none";
+        end.innerHTML = "<div>" + T("End of the free sample", "انتهت العينة المجانية") + "</div>";
+        const b = d.createElement("button"); b.textContent = T("Continue reading", "كمّل القراءة");
+        b.style.cssText = "margin-top:8px;padding:9px 22px;border:0;border-radius:999px;background:#1F3A63;color:#fff;font:inherit;cursor:pointer";
+        b.onclick = locked; end.appendChild(b); d.body.appendChild(end);
+        const limit = () => Math.round(w.innerHeight * 3);
+        d.addEventListener("scroll", e => {
+          const el = e.target === d ? d.scrollingElement : e.target;
+          if (el && el.scrollTop > limit()) { el.scrollTop = limit(); end.style.display = "block"; }
+        }, true);
+      } catch (e) {}
     }
     function locked() {
       show('<h2 style="margin-top:0">' + T("The rest of the book is for subscribers", "باقي الكتاب للمشتركين") + "</h2><p>" +
