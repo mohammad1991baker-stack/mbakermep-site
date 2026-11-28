@@ -211,7 +211,8 @@
     c.innerHTML = "<span class='ck'>MOHAMMAD BAKER · LIBRARY</span><span class='cm'>" + (MOTIF[b.slug] ? "<svg viewBox='0 0 100 100'>" + MOTIF[b.slug] + "</svg>" : "") + "</span><span class='ct'></span><span class='cs'></span><span class='cf'><span class='cn'></span><span class='pill'></span></span>";
     c.querySelector(".ct").textContent = ar ? b.title_ar : b.title_en;
     c.querySelector(".cs").textContent = ar ? k.ar : k.en;
-    c.querySelector(".cn").textContent = LIBT(toc.length + " chapters", toc.length + " فصل");
+    const nCh = Math.max(toc.length, (b.toc && b.toc.en || []).length);
+    c.querySelector(".cn").textContent = LIBT(nCh + " chapters", nCh + " فصل");
     c.querySelector(".pill").textContent = LIBT("INTERACTIVE", "تفاعلي");
     return c;
   }
