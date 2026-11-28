@@ -212,7 +212,8 @@
     const slug = document.getElementById("bSlug").value.trim(), files = [...document.getElementById("bFile").files], f = files[0];
     try {
       const row = { slug, title_en: document.getElementById("bEn").value.trim(), title_ar: document.getElementById("bAr").value.trim(), published: true };
-      const { error: e0 } = await sb.from("books").upsert(row, { onConflict: "slug" }); if (e0) throw e0;
+      const { data: had } = await sb.from("books").select("slug").eq("slug", slug).maybeSingle();
+      const { error: e0 } = had ? await sb.from("books").update(row).eq("slug", slug) : await sb.from("books").insert(Object.assign({ file_path: "pending" }, row)); if (e0) throw e0;
       if (files.length > 1) await saveFiles(slug, files, m);
       else if (f) {
         libMsg(m, LIBT("Reading the file…", "جاري قراءة الملف…"));
