@@ -53,7 +53,7 @@
             <label><span class="en">Short id (latin, no spaces)</span><span class="ar">معرّف قصير (أحرف إنجليزية بدون فراغات)</span></label><input id="bSlug" required dir="ltr" pattern="[a-z0-9-]+">
             <label><span class="en">Title (English)</span><span class="ar">العنوان (إنجليزي)</span></label><input id="bEn" required>
             <label><span class="en">Title (Arabic)</span><span class="ar">العنوان (عربي)</span></label><input id="bAr" required dir="rtl">
-            <label><span class="en">Interactive book file (.html)</span><span class="ar">ملف الكتاب التفاعلي (.html)</span></label><input id="bFile" type="file" accept=".html,.htm">
+            <label><span class="en">Book file(s) (.html): one interactive book file, or select all the files of a book made of several files (one file = one chapter)</span><span class="ar">ملف أو ملفات الكتاب (.html): ملف الكتاب التفاعلي، أو اختار كل ملفات الكتاب إذا كان مقسوم لعدة ملفات (كل ملف = فصل)</span></label><input id="bFile" type="file" accept=".html,.htm" multiple>
             <div class="row"><button type="submit" id="bBtn"><span class="en">Save book</span><span class="ar">حفظ الكتاب</span></button></div>
             <div id="bMsg" class="msg" hidden></div>
           </form>
@@ -177,13 +177,49 @@
     if (e2) throw e2;
   }
 
+  // books made of separate html files: each file becomes one chapter, the same page for both languages
+  const GUARD = "<style>@media print{body{display:none!important}}</style><script>document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('copy',e=>e.preventDefault());document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&/^[spu]$/i.test(e.key))e.preventDefault()});<\/script>";
+  async function saveFiles(slug, files, m) {
+    const items = [];
+    for (const f of files) {
+      const text = await f.text();
+      let t = ((/<title>([\s\S]*?)<\/title>/i.exec(text) || [])[1] || f.name.replace(/\.html?$/i, "")).trim().replace(/&amp;/g, "&");
+      const sec = /Section[-\s]+(\d+)/i.exec(f.name) || /Section\s+(\d+)/i.exec(t);
+      if (sec && /\u2013|-/.test(t) && /Section/i.test(t)) t = t.slice(t.search(/Section/i));
+      items.push({ f, text, t, sec: sec ? +sec[1] : null });
+    }
+    items.sort((a, b) => (a.sec == null) - (b.sec == null) || (a.sec || 0) - (b.sec || 0) || a.f.name.localeCompare(b.f.name));
+    let extra = Math.max(0, ...items.map(i => i.sec || 0)) + 1;
+    items.forEach(i => { i.n = i.sec != null ? i.sec : extra++; i.k = i.sec != null ? String(i.sec).padStart(2, "0") : "\u2605"; });
+    const list = items.map(i => ({ n: i.n, t: i.t, k: i.k })), toc = { en: list, ar: list };
+    const base = slug + "/v" + Date.now() + "/";
+    for (let i = 0; i < items.length; i++) {
+      libMsg(m, LIBT("Uploading files: " + (i + 1) + " / " + items.length, "جاري رفع الملفات: " + (i + 1) + " / " + items.length));
+      const page = /<\/head>/i.test(items[i].text) ? items[i].text.replace(/<\/head>/i, GUARD + "</head>") : GUARD + items[i].text;
+      const gz = await new Response(new Blob([page]).stream().pipeThrough(new CompressionStream("gzip"))).blob();
+      for (const lang of ["en", "ar"]) {
+        let tries = 0, error;
+        do { ({ error } = await sb.storage.from("library").upload(base + lang + "-" + items[i].n + ".html.gz", gz, { contentType: "application/gzip", upsert: true })); tries++; } while (error && tries < 3);
+        if (error) throw error;
+      }
+    }
+    const { error: e2 } = await sb.from("books").update({ file_path: base, chapters: list.map(c => c.n), toc }).eq("slug", slug);
+    if (e2) throw e2;
+  }
+
   document.getElementById("bookForm").addEventListener("submit", async e => {
     e.preventDefault(); const m = document.getElementById("bMsg"), btn = document.getElementById("bBtn"); btn.disabled = true;
-    const slug = document.getElementById("bSlug").value.trim(), f = document.getElementById("bFile").files[0];
+    const slug = document.getElementById("bSlug").value.trim(), files = [...document.getElementById("bFile").files], f = files[0];
     try {
       const row = { slug, title_en: document.getElementById("bEn").value.trim(), title_ar: document.getElementById("bAr").value.trim(), published: true };
       const { error: e0 } = await sb.from("books").upsert(row, { onConflict: "slug" }); if (e0) throw e0;
-      if (f) { libMsg(m, LIBT("Reading the file…", "جاري قراءة الملف…")); await saveSplit(slug, await f.text(), m); }
+      if (files.length > 1) await saveFiles(slug, files, m);
+      else if (f) {
+        libMsg(m, LIBT("Reading the file…", "جاري قراءة الملف…"));
+        const text = await f.text(); let ok = true;
+        try { FFSSplit.split(text); } catch (x) { ok = false; }
+        if (ok) await saveSplit(slug, text, m); else await saveFiles(slug, files, m);
+      }
       libMsg(m, LIBT("Book saved.", "انحفظ الكتاب."), "ok"); load();
     } catch (err) { libMsg(m, LIBT("Could not save: ", "ما انحفظ: ") + (err.message || err), "bad"); }
     btn.disabled = false;
