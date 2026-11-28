@@ -24,6 +24,26 @@
   <h1><span class="en">Library</span><span class="ar">المكتبة</span></h1>
   <p class="lead"><span class="en">Interactive editions of my engineering books: exercises graded as you answer, project calculators and the code clause behind every result. One subscription opens every book.</span><span class="ar">النسخ التفاعلية من كتبي الهندسية: تمارين بتصحّح فوراً، وحاسبات للمشاريع، ومرجع الكود (Code Reference) مع كل نتيجة. اشتراك واحد بيفتح كل الكتب.</span></p>
 
+  <!-- public catalogue: shown before sign-in -->
+  <style>
+    .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px;margin:16px 0 8px}
+    .bk{display:flex;flex-direction:column;gap:10px}
+    .cover{position:relative;aspect-ratio:3/4;border-radius:4px 10px 10px 4px;padding:18px 16px 16px 26px;color:#F6EFE2;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 24px rgba(0,0,0,.22),inset 6px 0 0 rgba(0,0,0,.25);overflow:hidden;text-decoration:none}
+    .cover:before{content:"";position:absolute;inset:10px 10px 10px 20px;border:1px solid rgba(246,239,226,.35);border-radius:2px;pointer-events:none}
+    .cover .ck{font-family:"Marcellus",serif;font-size:11px;letter-spacing:.18em;opacity:.8}
+    .cover .ct{font-family:"Reem Kufi","Readex Pro",sans-serif;font-weight:600;font-size:20px;line-height:1.3}
+    .cover .cn{font-size:12px;opacity:.85}
+    .cover:hover{transform:translateY(-3px);transition:transform .15s}
+    .bk .btn{text-align:center}
+    .bk details{font-size:14px}
+    .bk ol{margin:8px 0 0;padding-inline-start:20px;line-height:1.6;max-height:260px;overflow:auto}
+  </style>
+  <section id="catalog" hidden style="margin:6px 0 34px">
+    <h2 style="margin-bottom:4px"><span class="en">The books</span><span class="ar">الكتب</span></h2>
+    <p class="muted" style="margin-top:0"><span class="en">Open any book and read its first pages free, no account needed. One subscription opens all of them.</span><span class="ar">افتح أي كتاب واقرأ أول صفحاته ببلاش وبدون حساب. اشتراك واحد بيفتحهم كلهم.</span></p>
+    <div id="catList" class="shelf"></div>
+  </section>
+
   <!-- signed out -->
   <section id="outView" class="grid2" hidden>
     <div class="card">
@@ -69,13 +89,6 @@
       </div>
       <p class="muted"><span class="en">Pay by CliQ to the alias <b dir="ltr">MYAB1991</b>, then press Subscribe to send me the transfer receipt and your account email on WhatsApp. Your account is activated as soon as the transfer arrives. Card payment is coming soon.</span><span class="ar">حوّل عن طريق CliQ على الاسم المستعار <b dir="ltr">MYAB1991</b>، وبعدين اكبس «اشترك» وابعتلي صورة الحوالة وإيميل حسابك على واتساب. بيتفعّل حسابك أول ما توصل الحوالة. الدفع بالبطاقة قريباً.</span></p>
     </div>
-  </section>
-
-  <!-- public catalogue -->
-  <section id="catalog" hidden style="margin-top:34px">
-    <h2><span class="en">Books in the library</span><span class="ar">الكتب الموجودة بالمكتبة</span></h2>
-    <p class="muted"><span class="en">One subscription opens all of them. Open a book to see its chapters, or read its first chapter free without an account.</span><span class="ar">اشتراك واحد بيفتحهم كلهم. افتح أي كتاب لتشوف فصوله، أو اقرأ الفصل الأول منه ببلاش وبدون حساب.</span></p>
-    <div id="catList" class="books"></div>
   </section>
 
   <!-- signed in -->
@@ -175,25 +188,28 @@
     libMsg(m, LIBT("Almost there: we sent a confirmation link to " + em + ". Open it, and your trial is ready.", "خطوة أخيرة: بعتنا رابط تأكيد على " + em + ". افتحه، وتجربتك بتكون جاهزة."), "ok");
     e.target.reset();
   });
-  // public catalogue: titles and chapter lists only (the chapters themselves stay protected)
+  // public catalogue: covers, chapter lists and a free sample of the first pages (the rest stays protected)
+  const COVERS = ["#1F3A63", "#7A2E24", "#2E5B4A", "#5A3C1A", "#3F2F5C", "#24505E"];
   async function catalog(show) {
     const sec = document.getElementById("catalog"); sec.hidden = !show; if (!show) return;
     const { data: list } = await sb.from("books").select("slug,title_en,title_ar,toc").eq("published", true).order("sort");
     const box = document.getElementById("catList"); box.innerHTML = "";
-    (list || []).forEach(function (b) {
+    (list || []).forEach(function (b, i) {
       const ar = LIBT("en", "ar") === "ar", toc = (b.toc && (b.toc[ar ? "ar" : "en"] || b.toc.en)) || [];
-      const d = document.createElement("details"); d.className = "book";
-      const sm = document.createElement("summary"); sm.style.cursor = "pointer";
-      sm.innerHTML = "<b></b><br><span class='muted'></span>";
-      sm.querySelector("b").textContent = ar ? b.title_ar : b.title_en;
-      sm.querySelector(".muted").textContent = LIBT(toc.length + " chapters · see the list", toc.length + " فصل · شوف الفهرس");
-      d.appendChild(sm);
-      const ol = document.createElement("ol"); ol.style.cssText = "margin:10px 0 0;padding-inline-start:20px;font-size:14px;line-height:1.6";
-      toc.forEach(function (c) { const li = document.createElement("li"); li.textContent = c.t; ol.appendChild(li); });
-      d.appendChild(ol);
-      const a = document.createElement("a"); a.className = "btn ghost small"; a.style.cssText = "margin-top:10px;align-self:flex-start";
-      a.href = "/library/read.html?b=" + encodeURIComponent(b.slug) + "&preview=1"; a.textContent = LIBT("Read a free sample", "تصفّح عينة مجانية");
-      d.appendChild(a); box.appendChild(d);
+      const href = "/library/read.html?b=" + encodeURIComponent(b.slug) + "&preview=1";
+      const w = document.createElement("div"); w.className = "bk";
+      const c = document.createElement("a"); c.className = "cover"; c.href = href; c.style.background = "linear-gradient(160deg," + COVERS[i % COVERS.length] + ",#111522)";
+      c.innerHTML = "<span class='ck'>MOHAMMAD BAKER</span><span class='ct'></span><span class='cn'></span>";
+      c.querySelector(".ct").textContent = ar ? b.title_ar : b.title_en;
+      c.querySelector(".cn").textContent = LIBT(toc.length + " chapters · interactive", toc.length + " فصل · تفاعلي");
+      w.appendChild(c);
+      const a = document.createElement("a"); a.className = "btn ghost small"; a.href = href; a.textContent = LIBT("Read the first pages free", "اقرأ أول الصفحات ببلاش");
+      w.appendChild(a);
+      const d = document.createElement("details"), sm = document.createElement("summary");
+      sm.textContent = LIBT("Contents", "الفهرس"); sm.style.cursor = "pointer"; d.appendChild(sm);
+      const ol = document.createElement("ol");
+      toc.forEach(function (x) { const li = document.createElement("li"); li.textContent = x.t; ol.appendChild(li); });
+      d.appendChild(ol); w.appendChild(d); box.appendChild(w);
     });
   }
 
