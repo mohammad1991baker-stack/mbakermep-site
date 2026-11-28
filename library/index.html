@@ -57,7 +57,7 @@
       <h2><span class="en">Subscribe</span><span class="ar">الاشتراك</span></h2>
       <div class="price"><span id="price"></span> <small><span class="en">/ year · all books</span><span class="ar">/ سنة · كل الكتب</span></small></div>
       <ul class="ticks">
-        <li><span class="en">Fire Fighting Systems — interactive edition (Arabic &amp; English)</span><span class="ar">أنظمة مكافحة الحريق — النسخة التفاعلية (عربي وإنجليزي)</span></li>
+        <li><span class="en">Every book in the library (listed below)</span><span class="ar">كل كتب المكتبة (القائمة تحت)</span></li>
         <li><span class="en">Every new book added during your year</span><span class="ar">أي كتاب جديد بينضاف خلال سنة اشتراكك</span></li>
         <li><span class="en">Updates when new code editions come out</span><span class="ar">تحديثات مع الإصدارات الجديدة من الكود</span></li>
         <li><span class="en">A free live lecture every month</span><span class="ar">محاضرة مجانية كل شهر</span></li>
@@ -69,6 +69,13 @@
       </div>
       <p class="muted"><span class="en">Pay by CliQ to the alias <b dir="ltr">MYAB1991</b>, then press Subscribe to send me the transfer receipt and your account email on WhatsApp. Your account is activated as soon as the transfer arrives. Card payment is coming soon.</span><span class="ar">حوّل عن طريق CliQ على الاسم المستعار <b dir="ltr">MYAB1991</b>، وبعدين اكبس «اشترك» وابعتلي صورة الحوالة وإيميل حسابك على واتساب. بيتفعّل حسابك أول ما توصل الحوالة. الدفع بالبطاقة قريباً.</span></p>
     </div>
+  </section>
+
+  <!-- public catalogue -->
+  <section id="catalog" hidden style="margin-top:34px">
+    <h2><span class="en">Books in the library</span><span class="ar">الكتب الموجودة بالمكتبة</span></h2>
+    <p class="muted"><span class="en">One subscription opens all of them. Open a book to see its chapters; you can try 2 chapters free.</span><span class="ar">اشتراك واحد بيفتحهم كلهم. افتح أي كتاب لتشوف فصوله، وبتقدر تجرّب فصلين مجاناً.</span></p>
+    <div id="catList" class="books"></div>
   </section>
 
   <!-- signed in -->
@@ -103,6 +110,7 @@
     document.getElementById("outView").hidden = !!session;
     document.getElementById("inView").hidden = !session;
     document.getElementById("outBtn").hidden = !session;
+    catalog(!session);
     if (!session) { setBuy(""); return; }
     const nx = new URLSearchParams(location.search).get("next");
     if (nx && /^\/library\//.test(nx)) { location.href = nx; return; }
@@ -167,6 +175,25 @@
     libMsg(m, LIBT("Almost there: we sent a confirmation link to " + em + ". Open it, and your trial is ready.", "خطوة أخيرة: بعتنا رابط تأكيد على " + em + ". افتحه، وتجربتك بتكون جاهزة."), "ok");
     e.target.reset();
   });
+  // public catalogue: titles and chapter lists only (the chapters themselves stay protected)
+  async function catalog(show) {
+    const sec = document.getElementById("catalog"); sec.hidden = !show; if (!show) return;
+    const { data: list } = await sb.from("books").select("slug,title_en,title_ar,toc").eq("published", true).order("sort");
+    const box = document.getElementById("catList"); box.innerHTML = "";
+    (list || []).forEach(function (b) {
+      const ar = LIBT("en", "ar") === "ar", toc = (b.toc && (b.toc[ar ? "ar" : "en"] || b.toc.en)) || [];
+      const d = document.createElement("details"); d.className = "book";
+      const sm = document.createElement("summary"); sm.style.cursor = "pointer";
+      sm.innerHTML = "<b></b><br><span class='muted'></span>";
+      sm.querySelector("b").textContent = ar ? b.title_ar : b.title_en;
+      sm.querySelector(".muted").textContent = LIBT(toc.length + " chapters · see the list", toc.length + " فصل · شوف الفهرس");
+      d.appendChild(sm);
+      const ol = document.createElement("ol"); ol.style.cssText = "margin:10px 0 0;padding-inline-start:20px;font-size:14px;line-height:1.6";
+      toc.forEach(function (c) { const li = document.createElement("li"); li.textContent = c.t; ol.appendChild(li); });
+      d.appendChild(ol); box.appendChild(d);
+    });
+  }
+
   document.getElementById("outBtn").addEventListener("click", async function () { await sb.auth.signOut(); render(); });
   document.addEventListener("langchange", render);
   render();
