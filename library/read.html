@@ -65,12 +65,45 @@
 
   const sb = libClient();
   const { data: { session } } = await sb.auth.getSession();
-  if (!session) { location.href = "/library/?next=" + encodeURIComponent(location.pathname + location.search); return; }
-  const email = session.user.email.toLowerCase();
+  const previewMode = q.get("preview") === "1";
+  if (!session && !previewMode) { location.href = "/library/?next=" + encodeURIComponent(location.pathname + location.search); return; }
 
   const { data: book } = await sb.from("books").select("slug,title_en,title_ar,toc,chapters").eq("slug", slug).maybeSingle();
   if (!book || !book.toc) return show("<p>" + T("This book is being prepared. Try again later.", "الكتاب قيد التجهيز. جرّب بعد شوي.") + "</p>" + backBtn);
   const setTitle = () => $("title").textContent = LIBT(book.title_en, book.title_ar);
+
+  // free sample: the first chapter of the book, open to everyone, no account needed
+  if (previewMode) {
+    const bar = $("trialBar"), cta = () => {
+      bar.innerHTML = "<span>" + T("Free sample: the first chapter", "عينة مجانية: الفصل الأول") + "</span>" +
+        "<a href='/library/#trial'>" + T("Try 2 chapters free", "جرّب فصلين مجاناً") + "</a>" +
+        "<a href='/library/#subscribe'>" + T("Subscribe · " + LIB.PRICE + " / year", "اشترك — " + LIB.PRICE + " سنوياً") + "</a>";
+      bar.hidden = false; };
+    setTitle(); cta(); document.addEventListener("langchange", () => { setTitle(); cta(); });
+    let plang = (function () { try { const v = JSON.parse(localStorage.getItem("ffs1:lang")); if (v === "ar" || v === "en") return v; } catch (e) {} return document.documentElement.getAttribute("data-lang") === "ar" ? "ar" : "en"; })();
+    const toc = book.toc[plang] || book.toc.en;
+    async function openSample() {
+      loading(true);
+      const r = await fetch(LIB.SUPABASE_URL + "/storage/v1/object/library/preview/" + encodeURIComponent(slug) + "/" + plang + ".html.gz", { headers: { apikey: LIB.SUPABASE_ANON_KEY, Authorization: "Bearer " + LIB.SUPABASE_ANON_KEY }, cache: "no-store" });
+      if (!r.ok) return show("<p>" + T("The sample for this book is not ready yet.", "العينة لهالكتاب لسا مش جاهزة.") + "</p>" + backBtn);
+      const html = await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).text();
+      frame.src = URL.createObjectURL(new Blob([html], { type: "text/html" })); frame.hidden = false; state.hidden = true;
+    }
+    function locked() {
+      show('<h2 style="margin-top:0">' + T("The rest of the book is for subscribers", "باقي الكتاب للمشتركين") + "</h2><p>" +
+        T("This book has " + toc.length + " chapters. Create a free account to try 2 chapters of your choice, or subscribe to open every book.", "هالكتاب فيه " + toc.length + " فصل. اعمل حساب مجاني وجرّب فصلين بتختارهم، أو اشترك لتفتح كل الكتب.") + "</p>" +
+        '<p class="row" style="justify-content:center"><a class="btn" href="/library/#trial">' + T("Try 2 chapters free", "جرّب فصلين مجاناً") + '</a><a class="btn ghost" href="/library/#subscribe">' + T("Subscribe", "اشترك") + '</a></p><p class="row" style="justify-content:center"><button class="btn ghost" id="backCur">' + T("Back to the sample", "رجوع للعينة") + "</button></p>");
+      $("backCur").onclick = () => { state.hidden = true; };
+    }
+    addEventListener("message", e => {
+      if (e.source !== frame.contentWindow) return; const m = e.data || {}; if (!m.ffs) return;
+      if (m.type === "go") locked();
+      if (m.type === "lang") { plang = m.lang === "ar" ? "ar" : "en"; openSample(); }
+    });
+    return openSample();
+  }
+  if (!session) return;
+  const email = session.user.email.toLowerCase();
   setTitle(); document.addEventListener("langchange", () => { setTitle(); paintTrial(); });
 
   // one open session per account
