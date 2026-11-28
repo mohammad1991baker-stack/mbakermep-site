@@ -39,6 +39,14 @@
     .cover .cf{display:flex;justify-content:space-between;align-items:center;font-size:11px;opacity:.9;border-top:1px solid color-mix(in srgb,var(--a) 35%,transparent);padding-top:7px;margin-top:2px}
     .cover .pill{border:1px solid var(--a);color:var(--a);border-radius:999px;padding:1px 8px;font-size:10px;letter-spacing:.05em}
     .cover:hover{transform:translateY(-3px);transition:transform .15s}
+    .cover{container-type:inline-size;padding:8% 8% 7% 12%}
+    .cover:before{inset:4% 4% 4% 8%}
+    .cover .ck{font-size:max(7px,4cqw);letter-spacing:.12em;white-space:nowrap;overflow:hidden}
+    .cover .ct{font-size:max(13px,9cqw)}
+    .cover .cs{font-size:max(9.5px,5cqw)}
+    .cover .cf{font-size:max(9px,4.6cqw);gap:6px}
+    .cover .cf>*{white-space:nowrap}
+    @media(max-width:600px){.shelf{grid-template-columns:repeat(2,1fr);gap:14px}}
     .bk .btn{text-align:center}
     .bk details{font-size:14px}
     .bk ol{margin:8px 0 0;padding-inline-start:20px;line-height:1.6;max-height:260px;overflow:auto}
