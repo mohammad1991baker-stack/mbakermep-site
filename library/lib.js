@@ -4,7 +4,8 @@ window.LIB = {
   SUPABASE_URL: "https://lrbakotvtrcbrhqgfcot.supabase.co",
   SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxyYmFrb3R2dHJjYnJocWdmY290Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1ODc0OTAsImV4cCI6MjExMTE2MzQ5MH0.NaZXMm9WyO5JySzNT5Mji07wamK1-zgglIAzagMbGVI",
   PRICE: "$50",
-  BUY_URL: "/#request",            // replaced by the Lemon Squeezy checkout link later
+  WHATSAPP: "962790864380",        // subscriptions: CliQ / bank transfer, activated by hand
+  BUY_URL: "https://wa.me/962790864380",
   ADMIN_EMAIL: "mohammad1991baker@gmail.com",
 };
 
