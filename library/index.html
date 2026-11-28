@@ -33,10 +33,9 @@
     .cover:before{content:"";position:absolute;inset:9px 9px 9px 18px;border:1px solid color-mix(in srgb,var(--a) 45%,transparent);border-radius:2px;pointer-events:none}
     .cover>*{position:relative;z-index:1}
     .cover .ck{font-family:"Marcellus",serif;font-size:10px;letter-spacing:.2em;color:var(--a);opacity:.9;direction:ltr;text-align:center}
-    .cover .cm{flex:1;display:flex;align-items:center;justify-content:center;color:var(--a);min-height:0}
-    .cover .cm svg{width:58%;max-height:100%}
-    .cover .ct{font-family:"Reem Kufi","Readex Pro",sans-serif;font-weight:600;font-size:19px;line-height:1.25;text-align:center}
-    .cover .cs{font-size:11.5px;line-height:1.4;opacity:.8;text-align:center}
+    .cover .cm{display:block;width:44px;height:1px;background:var(--a);opacity:.7;margin:auto auto 0}
+    .cover .ct{font-family:"Reem Kufi","Readex Pro",sans-serif;font-weight:600;font-size:23px;line-height:1.3;text-align:center;margin-top:10px}
+    .cover .cs{font-size:12.5px;line-height:1.5;opacity:.8;text-align:center;margin-bottom:auto}
     .cover .cf{display:flex;justify-content:space-between;align-items:center;font-size:11px;opacity:.9;border-top:1px solid color-mix(in srgb,var(--a) 35%,transparent);padding-top:7px;margin-top:2px}
     .cover .pill{border:1px solid var(--a);color:var(--a);border-radius:999px;padding:1px 8px;font-size:10px;letter-spacing:.05em}
     .cover:hover{transform:translateY(-3px);transition:transform .15s}
@@ -196,7 +195,7 @@
     e.target.reset();
   });
   // public catalogue: covers, chapter lists and a free sample of the first pages (the rest stays protected)
-  const MOTIF = {"fire-fighting-systems": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M42 10h16v8H42z\"/><path d=\"M46 18v10h8V18\"/><path d=\"M38 28h24l-4 8H42z\"/><path d=\"M50 36v6\"/><circle cx=\"50\" cy=\"45\" r=\"3\"/>\n<path d=\"M30 46c6 2 14 3 20 3s14-1 20-3\"/>\n<path d=\"M50 52v30M44 52l-8 28M56 52l8 28M38 51l-16 24M62 51l16 24M33 49l-22 16M67 49l22 16\" stroke-dasharray=\"2 4\"/>\n<path d=\"M14 88h72\" stroke-width=\"1\"/></g>", "elite-fire": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M12 84V16M12 84h76\" stroke-width=\"1\"/>\n<path d=\"M14 30c18 2 34 10 46 24s20 26 24 30\"/>\n<path d=\"M14 70c22 0 40-2 70-14\" stroke-dasharray=\"3 3\"/>\n<circle cx=\"52\" cy=\"47\" r=\"2.5\" fill=\"currentColor\"/>\n<path d=\"M22 22h20v10h16v10h14\" stroke-width=\"1.2\"/><circle cx=\"42\" cy=\"22\" r=\"1.6\"/><circle cx=\"58\" cy=\"32\" r=\"1.6\"/><circle cx=\"72\" cy=\"42\" r=\"1.6\"/>\n</g>", "cfpe": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M12 14h56v56H12z\"/><path d=\"M12 40h22M42 14v20M42 46v24M48 40h20\" stroke-width=\"1.2\"/>\n<path d=\"M34 40a8 8 0 0 1 8-8\" stroke-width=\"1\"/><path d=\"M16 66l8-8M20 66l4-4\" stroke-width=\"1\"/>\n<circle cx=\"66\" cy=\"66\" r=\"14\" /><path d=\"M76 76l12 12\" stroke-width=\"3\"/>\n<path d=\"M60 66h12M66 60v12\" stroke-width=\"1\"/></g>", "cfps": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n<path d=\"M50 8l32 12v24c0 22-14 38-32 46C32 82 18 66 18 44V20z\"/>\n<path d=\"M50 24l24 9v13c0 16-10 28-24 34\" stroke-width=\"1\" opacity=\".6\"/>\n<path d=\"M50 70c-9 0-15-6-15-14 0-7 5-11 8-16 1 5 4 7 6 7-1-7 3-14 9-18-1 6 7 11 7 21 0 12-6 20-15 20z\"/>\n<path d=\"M50 70c-4 0-7-3-7-7 0-4 3-6 5-9 1 3 2 4 4 4 2 3 4 5 4 8 0 3-3 4-6 4z\" stroke-width=\"1.2\"/></g>"};
+  const MOTIF = {};
   const COVER = {
     "fire-fighting-systems": { bg: "linear-gradient(165deg,#8A2A1C,#2B0F0B 75%)", a: "#F2B66B", en: "Student's book · design to NFPA", ar: "كتاب الطالب · التصميم حسب NFPA" },
     "elite-fire": { bg: "linear-gradient(165deg,#15456B,#0A1A2B 75%)", a: "#86D3EA", en: "Hydraulic calculations, step by step", ar: "الحسابات الهيدروليكية خطوة بخطوة" },
