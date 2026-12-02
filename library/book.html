@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book — Mohammad Baker Library</title>
+<meta name="description" content="Interactive engineering books by Eng. Mohammad Yacoub Baker: fire protection design, Elite FIRE hydraulic calculations, CFPE and CFPS exam preparation.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Reem+Kufi:wght@600&family=Readex+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/library/lib.css">
+<script src="/library/lib.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script data-goatcounter="https://mbakermep.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  .hero{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start;margin:10px 0 40px}
+  @media(max-width:760px){.hero{grid-template-columns:1fr;gap:24px}.hero .cover{max-width:230px;margin:0 auto}}
+  .cover{container-type:inline-size;position:relative;aspect-ratio:3/4.2;border-radius:3px 10px 10px 3px;padding:8% 8% 7% 12%;color:#F6EFE2;display:flex;flex-direction:column;gap:4px;box-shadow:0 16px 34px rgba(0,0,0,.28),inset 7px 0 0 rgba(0,0,0,.28);overflow:hidden;background-image:var(--bg)}
+  .cover:before{content:"";position:absolute;inset:4% 4% 4% 8%;border:1px solid color-mix(in srgb,var(--a) 45%,transparent);border-radius:2px;pointer-events:none}
+  .cover:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:16px 16px;pointer-events:none}
+  .cover>*{position:relative;z-index:1}
+  .cover .ck{font-family:"Marcellus",serif;font-size:max(7px,4cqw);letter-spacing:.14em;color:var(--a);text-align:center;direction:ltr;white-space:nowrap;overflow:hidden}
+  .cover .cm{display:block;width:18%;height:1px;background:var(--a);opacity:.7;margin:auto auto 0}
+  .cover .ct{font-family:"Reem Kufi","Readex Pro",sans-serif;font-weight:600;font-size:max(14px,9cqw);line-height:1.25;text-align:center;margin-top:5%}
+  .cover .cs{font-size:max(10px,5cqw);line-height:1.45;opacity:.8;text-align:center;margin-bottom:auto}
+  .cover .cf{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:max(9px,4.6cqw);border-top:1px solid color-mix(in srgb,var(--a) 35%,transparent);padding-top:6%}
+  .cover .cf>*{white-space:nowrap}
+  .cover .pill{border:1px solid var(--a);color:var(--a);border-radius:999px;padding:1px 8px}
+  .kick{font-family:"Marcellus",serif;letter-spacing:.14em;font-size:12px;color:var(--brass);text-transform:uppercase}
+  h1.bt{font-family:"Reem Kufi","Readex Pro",sans-serif;font-weight:600;font-size:clamp(28px,4.2vw,42px);line-height:1.2;margin:6px 0 10px}
+  .sub{font-size:18px;color:var(--ink-2);margin:0 0 18px;max-width:60ch}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+  .facts li{border:1px solid var(--rule);border-radius:999px;padding:4px 12px;font-size:14px;background:var(--wall)}
+  .cta{display:flex;flex-wrap:wrap;gap:10px}
+  .sec{margin:0 0 40px}
+  .sec h2{font-family:"Reem Kufi","Readex Pro",sans-serif;font-weight:600;font-size:24px;margin:0 0 14px}
+  .learn{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+  .learn li{border:1px solid var(--rule);border-radius:8px;padding:14px 16px;background:var(--wall);line-height:1.6}
+  .learn li b{display:block;color:var(--brass);font-family:"Marcellus",serif;font-size:13px;letter-spacing:.1em;margin-bottom:4px}
+  .feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  .feat div{padding:14px 16px;border-inline-start:3px solid var(--brass);background:var(--wall);border-radius:0 8px 8px 0}
+  .feat b{display:block;margin-bottom:4px}
+  .toc{columns:2 300px;column-gap:28px;margin:0;padding-inline-start:22px;line-height:1.7}
+  .toc li{break-inside:avoid;margin-bottom:3px}
+  .toc .free{color:var(--ok);font-size:12px;margin-inline-start:6px}
+  .plan{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px 28px;border:1px solid var(--brass);border-radius:10px;padding:22px 26px;background:var(--wall)}
+  .plan .price{font-family:"Reem Kufi","Readex Pro",sans-serif;font-size:30px}
+  .others{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+  .others .cover{text-decoration:none;transition:transform .15s}
+  .others .cover:hover{transform:translateY(-3px)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="/library/"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/><circle cx="20" cy="20" r="4.2"/></g></svg><span class="en">LIBRARY</span><span class="ar">المكتبة</span></a>
+  <nav class="tn"><a class="hide-s" href="/"><span class="en">Home</span><span class="ar">الرئيسية</span></a><a href="/library/"><span class="en">All books</span><span class="ar">كل الكتب</span></a><button class="lang" id="langBtn"><span class="en">العربية</span><span class="ar">English</span></button></nav>
+</div></header>
+
+<main class="wrap" id="page"><p class="muted" style="margin-top:40px"><span class="en">Loading…</span><span class="ar">جاري التحميل…</span></p></main>
+
+<script>
+(async function () {
+  const slug = new URLSearchParams(location.search).get("b") || "fire-fighting-systems";
+  const T = (en, ar) => LIBT(en, ar);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // what each book is about (the table of contents comes from the library itself)
+  const BOOKS = {
+    "fire-fighting-systems": {
+      bg: "linear-gradient(165deg,#8A2A1C,#2B0F0B 75%)", a: "#F2B66B",
+      tag: ["Student's book · design to NFPA", "كتاب الطالب · التصميم حسب NFPA"],
+      sub: ["The complete fire protection design course in one interactive book: from fire science to sprinklers, pumps, special extinguishing systems, alarm and smoke control, with the NFPA clause behind every requirement.",
+            "كورس تصميم أنظمة مكافحة الحريق كامل بكتاب تفاعلي واحد: من علم الحريق للمرشات والمضخات وأنظمة الإطفاء الخاصة والإنذار والتحكم بالدخان، مع بند NFPA خلف كل متطلب."],
+      learn: [["Classify hazards and choose the design density and area for sprinkler systems (NFPA 13).", "تصنيف الخطورة واختيار كثافة التصميم ومساحته لأنظمة المرشات (NFPA 13)."],
+              ["Lay out sprinklers, size the piping and run the hydraulic calculation by hand.", "توزيع المرشات وتحديد أقطار الأنابيب وعمل الحساب الهيدروليكي يدوياً."],
+              ["Size fire pumps, tanks, standpipes, hose cabinets and hydrants (NFPA 20, 22, 14, 24).", "تحديد مضخات الحريق والخزانات والأنابيب القائمة وخزائن الحريق والهيدرانتات (NFPA 20, 22, 14, 24)."],
+              ["Design clean agent, CO₂, foam, water mist and kitchen hood systems.", "تصميم أنظمة الغاز النظيف وثاني أكسيد الكربون والفوم والضباب المائي وأنظمة المطابخ."],
+              ["Coordinate detection, alarm and smoke control, then produce drawings, specifications, BOQ and acceptance tests.", "تنسيق الكشف والإنذار والتحكم بالدخان، وإعداد المخططات والمواصفات وجداول الكميات واختبارات الاستلام."]],
+      who: ["Mechanical engineering students, junior MEP engineers, and designers moving into fire protection.", "طلاب الهندسة الميكانيكية، ومهندسو MEP الجدد، والمصممون اللي بدهم يدخلوا مجال الحريق."],
+      langs: ["Arabic & English", "عربي وإنجليزي"]
+    },
+    "elite-fire": {
+      bg: "linear-gradient(165deg,#15456B,#0A1A2B 75%)", a: "#86D3EA",
+      tag: ["Hydraulic calculations, step by step", "الحسابات الهيدروليكية خطوة بخطوة"],
+      sub: ["A practical guide to the Elite FIRE program: the hydraulic theory behind it, turning a sprinkler layout into a hydraulic isometric, entering the data, running the calculation and reviewing the report, ending with a real project rebuilt from start to finish.",
+            "دليل عملي لبرنامج Elite FIRE: الأساس النظري للحساب الهيدروليكي، وتحويل مخطط المرشات لآيزومتري هيدروليكي، وإدخال البيانات وتشغيل الحساب ومراجعة التقرير، وبالآخر مشروع حقيقي بنعيد حسابه من الأول للآخر."],
+      learn: [["The hydraulic fundamentals the program uses: Hazen-Williams, K-factors, flow and pressure.", "الأساس الهيدروليكي اللي بيشتغل عليه البرنامج: هيزن-ويليامز، ومعامل K، والتدفق والضغط."],
+              ["How to turn a layout into a numbered hydraulic isometric, node by node.", "كيف تحوّل مخطط التوزيع لآيزومتري هيدروليكي مرقّم، نقطة نقطة."],
+              ["Entering project data, running the calculation and reading every page of the report.", "إدخال بيانات المشروع وتشغيل الحساب وقراءة كل صفحة بالتقرير."],
+              ["Water supply curves and fire pump sizing inside the program.", "منحنيات مصدر المياه وتحديد مضخة الحريق جوّا البرنامج."],
+              ["The common mistakes that give wrong results, and how to catch them before submission.", "الأخطاء الشائعة اللي بتعطي نتائج غلط، وكيف تكتشفها قبل التسليم."]],
+      who: ["Fire protection designers who use, or are starting to use, Elite FIRE for hydraulic calculations.", "مصممو أنظمة الحريق اللي بيستخدموا برنامج Elite FIRE للحسابات الهيدروليكية أو بلّشوا فيه."],
+      langs: ["English (Arabic in progress)", "إنجليزي (العربي قيد الإكمال)"]
+    },
+    "cfpe": {
+      bg: "linear-gradient(165deg,#22574A,#0B1E18 75%)", a: "#BDE3A8",
+      tag: ["Fire plan examiner exam prep", "التحضير لامتحان مراجعة المخططات"],
+      sub: ["Preparation for the fire plan examiner certification: the review process, codes and equivalency, occupancy, construction and egress, the fire protection systems, hazardous materials and performance-based design, with 75 plan-review scenarios and two full mock exams.",
+            "تحضير لشهادة مراجعة مخططات الحريق: خطوات المراجعة، والكودات والمكافئ، والإشغال والإنشاء ووسائل الهروب، وأنظمة الحماية، والمواد الخطرة والتصميم المبني على الأداء، مع ٧٥ سيناريو مراجعة وامتحانين تجريبيين كاملين."],
+      learn: [["How a plan review is run, from the completeness check to the written report.", "كيف تنعمل مراجعة المخططات، من فحص الاكتمال لكتابة التقرير."],
+              ["Occupancy classification, construction types, occupant load and means of egress.", "تصنيف الإشغال وأنواع الإنشاء والحمل الإشغالي ووسائل الهروب."],
+              ["What to check in sprinklers, standpipes, pumps, alarm and special systems.", "شو بتراجع بالمرشات والأنابيب القائمة والمضخات والإنذار والأنظمة الخاصة."],
+              ["Hazardous materials, special storage, hot work and fire code operations.", "المواد الخطرة والتخزين الخاص والأعمال الساخنة وتشغيل كود الحريق."],
+              ["Exam practice: 75 review scenarios, two mock exams and a quick reference.", "تدريب على الامتحان: ٧٥ سيناريو مراجعة، وامتحانين تجريبيين، ومرجع سريع."]],
+      who: ["Engineers preparing for the plan examiner certification, and anyone who reviews fire protection submittals.", "المهندسين اللي بيحضّروا لشهادة مراجعة المخططات، وكل حد بيراجع مخططات الحماية من الحريق."],
+      langs: ["Arabic & English", "عربي وإنجليزي"]
+    },
+    "cfps": {
+      bg: "linear-gradient(165deg,#5C3A14,#1A1008 75%)", a: "#EBC57E",
+      tag: ["Fire protection specialist exam prep", "التحضير لامتحان أخصائي الحماية من الحريق"],
+      sub: ["A complete path to the fire protection specialist certification: all 21 sections of the handbook explained in lessons, a guided exam path, an index trainer, a tabbing plan for your printed handbook, and a 100-question mock exam weighted like the real one.",
+            "مسار كامل لشهادة أخصائي الحماية من الحريق: الأقسام الـ٢١ للدليل مشروحة بدروس، ومسار مذاكرة مرتب حسب الامتحان، ومدرّب على استخدام الفهرس، وخطة لتقسيم نسختك المطبوعة، وامتحان تجريبي من ١٠٠ سؤال بنفس أوزان الامتحان الحقيقي."],
+      learn: [["Every section of the handbook, from fire science and human behavior to suppression and occupancies.", "كل أقسام الدليل، من علم الحريق وسلوك الناس بالطوارئ للإطفاء والإشغالات."],
+              ["A study order built around the exam blueprint, so you revise what carries the most marks first.", "ترتيب مذاكرة مبني على أوزان الامتحان، عشان تبدأ بالأهم."],
+              ["How to find any answer fast in the handbook index during an open-book exam.", "كيف تلاقي أي جواب بسرعة من فهرس الدليل بامتحان الكتاب المفتوح."],
+              ["A tabbing plan for the printed handbook.", "خطة لتقسيم وتعليم نسختك المطبوعة من الدليل."],
+              ["A final mock exam of 100 questions, weighted like the real one.", "امتحان تجريبي نهائي من ١٠٠ سؤال بنفس أوزان الامتحان الحقيقي."]],
+      who: ["Engineers and fire safety professionals preparing for the fire protection specialist certification.", "المهندسين والعاملين بالسلامة من الحريق اللي بيحضّروا لشهادة أخصائي الحماية من الحريق."],
+      langs: ["Arabic & English", "عربي وإنجليزي"]
+    }
+  };
+
+  const sb = libClient();
+  const { data: list } = await sb.from("books").select("slug,title_en,title_ar,toc").eq("published", true).order("sort");
+  const book = (list || []).find(b => b.slug === slug);
+  const page = document.getElementById("page");
+  if (!book) { page.innerHTML = "<p style='margin-top:40px'>" + T("Book not found.", "الكتاب غير موجود.") + " <a href='/library/'>" + T("All books", "كل الكتب") + "</a></p>"; return; }
+
+  function coverHTML(b, href) {
+    const k = BOOKS[b.slug] || { bg: "linear-gradient(165deg,#3F2F5C,#111522 75%)", a: "#C9B6F2", tag: ["", ""] };
+    const n = Math.max(((b.toc || {}).en || []).length, ((b.toc || {}).ar || []).length);
+    const tag = href ? "a" : "div";
+    return "<" + tag + (href ? " href='" + href + "'" : "") + " class='cover' style='--bg:" + k.bg + ";--a:" + k.a + "'><span class='ck'>MOHAMMAD BAKER · LIBRARY</span><span class='cm'></span><span class='ct'>" +
+      esc(T(b.title_en, b.title_ar)) + "</span><span class='cs'>" + esc(T(k.tag[0], k.tag[1])) + "</span><span class='cf'><span>" + T(n + " chapters", n + " فصل") + "</span><span class='pill'>" + T("INTERACTIVE", "تفاعلي") + "</span></span></" + tag + ">";
+  }
+
+  function paint() {
+    const k = BOOKS[slug] || { sub: ["", ""], learn: [], who: ["", ""], langs: ["", ""] };
+    const toc = (book.toc && (book.toc[LIBT("en", "ar")] || book.toc.en)) || [];
+    const nCh = Math.max(((book.toc || {}).en || []).length, toc.length);
+    const sample = "/library/read.html?b=" + encodeURIComponent(slug) + "&preview=1";
+    document.title = T(book.title_en, book.title_ar) + " — " + T("Mohammad Baker Library", "مكتبة م. محمد بكر");
+    let h = "<section class='hero'>" + coverHTML(book) + "<div>" +
+      "<div class='kick'>" + T("Interactive book · Library subscription", "كتاب تفاعلي · ضمن اشتراك المكتبة") + "</div>" +
+      "<h1 class='bt'>" + esc(T(book.title_en, book.title_ar)) + "</h1>" +
+      "<p class='sub'>" + esc(T(k.sub[0], k.sub[1])) + "</p>" +
+      "<ul class='facts'><li>" + T(nCh + " chapters", nCh + " فصل") + "</li><li>" + esc(T(k.langs[0], k.langs[1])) + "</li><li>" + T("Exercises graded as you answer", "تمارين بتتصحّح فوراً") + "</li><li>" + T("Read on any device", "بتقرأه من أي جهاز") + "</li></ul>" +
+      "<div class='cta'><a class='btn' href='" + sample + "'>" + T("Read the first pages free", "اقرأ أول الصفحات ببلاش") + "</a>" +
+      "<a class='btn ghost' href='/library/#trial'>" + T("Try 2 chapters free", "جرّب فصلين مجاناً") + "</a>" +
+      "<a class='btn ghost' href='/library/#subscribe'>" + T("Subscribe · " + LIB.PRICE + " / year", "اشترك — " + LIB.PRICE + " سنوياً") + "</a></div>" +
+      "</div></section>";
+
+    if (k.learn.length) h += "<section class='sec'><h2>" + T("What you will learn", "شو رح تتعلم") + "</h2><ul class='learn'>" +
+      k.learn.map((x, i) => "<li><b>0" + (i + 1) + "</b>" + esc(T(x[0], x[1])) + "</li>").join("") + "</ul></section>";
+
+    h += "<section class='sec'><h2>" + T("Inside the book", "جوّا الكتاب") + "</h2><div class='feat'>" +
+      "<div><b>" + T("Interactive exercises", "تمارين تفاعلية") + "</b>" + T("Questions in every chapter, graded the moment you answer, with the reason behind the right answer.", "أسئلة بكل فصل بتتصحّح لحظة ما تجاوب، مع شرح ليش هاد هو الجواب الصح.") + "</div>" +
+      "<div><b>" + T("Code reference", "مرجع الكود") + "</b>" + T("Each requirement points to the NFPA clause it comes from.", "كل متطلب مربوط بالبند اللي جاي منه بكود NFPA.") + "</div>" +
+      "<div><b>" + T("Practice & tools", "التدريب والأدوات") + "</b>" + T("Calculators and drills you can use on real projects.", "حاسبات وتمارين بتستخدمها على مشاريع حقيقية.") + "</div>" +
+      "<div><b>" + T("Always up to date", "محدّث دائماً") + "</b>" + T("Updated when new code editions come out, at no extra cost.", "بيتحدّث مع الإصدارات الجديدة من الكود، بدون أي تكلفة إضافية.") + "</div>" +
+      "</div></section>";
+
+    h += "<section class='sec'><h2>" + T("Contents", "الفهرس") + "</h2><ol class='toc'>" +
+      toc.map((c, i) => "<li>" + esc(c.t) + (i === 0 ? "<span class='free'>" + T("free sample", "عينة مجانية") + "</span>" : "") + "</li>").join("") + "</ol></section>";
+
+    h += "<section class='sec'><h2>" + T("Who it is for", "لمين هالكتاب") + "</h2><p style='max-width:70ch'>" + esc(T(k.who[0], k.who[1])) + "</p></section>";
+
+    h += "<section class='sec'><div class='plan'><div><div class='kick'>" + T("One subscription · every book", "اشتراك واحد · كل الكتب") + "</div><div class='price'>" + LIB.PRICE + " <small class='muted' style='font-size:15px'>" + T("/ year", "/ سنة") + "</small></div>" +
+      "<p class='muted' style='margin:4px 0 0;max-width:52ch'>" + T("This book and every other book in the library, plus every new book added during your year.", "هالكتاب وكل كتب المكتبة، وأي كتاب جديد بينضاف خلال سنة اشتراكك.") + "</p></div>" +
+      "<div class='cta'><a class='btn' href='/library/#subscribe'>" + T("Subscribe", "اشترك") + "</a><a class='btn ghost' href='" + sample + "'>" + T("Read a sample first", "اقرأ عينة أول") + "</a></div></div></section>";
+
+    const others = (list || []).filter(b => b.slug !== slug);
+    if (others.length) h += "<section class='sec'><h2>" + T("Also in the library", "كمان بالمكتبة") + "</h2><div class='others'>" +
+      others.map(b => coverHTML(b, "/library/book.html?b=" + encodeURIComponent(b.slug))).join("") + "</div></section>";
+
+    page.innerHTML = h;
+  }
+  paint();
+  document.addEventListener("langchange", paint);
+})();
+</script>
+</body>
+</html>
