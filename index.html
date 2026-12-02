@@ -39,7 +39,7 @@
       "familyName": "Baker",
       "alternateName": ["Mohammad Yacoub Baker", "Eng. Mohammad Baker", "Mohammad Baker MEP", "محمد بكر", "محمد يعقوب بكر", "م. محمد يعقوب بكر"],
       "url": "https://mbakermep.com/",
-      "image": "https://mbakermep.com/img/og.jpg",
+      "image": {"@type": "ImageObject", "url": "https://mbakermep.com/img/mohammad-baker.jpg", "width": 480, "height": 480, "caption": "Eng. Mohammad Yacoub Baker"},
       "jobTitle": "Senior Mechanical Design Lead (MEP)",
       "worksFor": {"@type": "Organization", "name": "EMCC – Engineering Management Consulting", "url": "https://emcc-jo.com"},
       "alumniOf": {"@type": "CollegeOrUniversity", "name": "Mutah University"},
@@ -191,6 +191,9 @@ html[data-lang="ar"] .room-head h2{line-height:1.3}
 .room-head p{margin:10px 0 0;color:var(--ink-2);max-width:56ch}
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px}
 .about p{margin:0 0 18px;max-width:60ch}
+.portrait{margin:0 0 30px}
+.portrait img{display:block;width:100%;max-width:320px;aspect-ratio:1;object-fit:cover;border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.portrait figcaption{font-size:13px;color:var(--ink-2);margin-top:8px}
 .about .pull{font-family:var(--quote);font-size:26px;line-height:1.5;color:var(--lapis);border-inline-start:2px solid var(--brass);padding-inline-start:22px;margin:28px 0}
 html[data-theme="dark"] .about .pull{color:var(--ink)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .about .pull{color:var(--ink)}}
@@ -488,12 +491,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
           <li><span class="en">PMP — in progress</span><span class="ar">PMP — قيد الإنجاز</span></li>
         </ul>
       </div>
+      <div>
+      <figure class="portrait"><img src="img/mohammad-baker.jpg" alt="Eng. Mohammad Yacoub Baker (م. محمد يعقوب بكر), Senior Mechanical Design Lead (MEP), Amman" width="480" height="480" loading="lazy"><figcaption><span class="en">Eng. Mohammad Yacoub Baker</span><span class="ar">م. محمد يعقوب بكر</span></figcaption></figure>
       <ol class="path">
         <li><span class="yr"><span class="en">2025 — today</span><span class="ar">2025 — اليوم</span></span><h3 class="en">Senior Mechanical Design Lead, <a class="co" href="https://emcc-jo.com" target="_blank" rel="noopener">EMCC</a></h3><h3 class="ar">قائد التصميم الميكانيكي، <a class="co" href="https://emcc-jo.com" target="_blank" rel="noopener">EMCC</a></h3><p class="en">Mechanical design for projects in Saudi Arabia, Iraq and Jordan.</p><p class="ar">التصميم الميكانيكي لمشاريع في السعودية والعراق والأردن.</p></li>
         <li><span class="yr"><span class="en">2024 — 2025</span><span class="ar">2024 — 2025</span></span><h3 class="en">MEP BIM Team Leader, Saudi Binladin Group</h3><h3 class="ar">قائد فريق MEP BIM، مجموعة بن لادن السعودية</h3><p class="en">Haramain (Mataf) expansion, Makkah.</p><p class="ar">توسعة المطاف، المسجد الحرام.</p></li>
         <li><span class="yr"><span class="en">2021 — 2024</span><span class="ar">2021 — 2024</span></span><h3 class="en">Senior Mechanical Engineer, <a class="co" href="https://emcc-jo.com" target="_blank" rel="noopener">EMCC</a></h3><h3 class="ar">مهندس ميكانيك أول، <a class="co" href="https://emcc-jo.com" target="_blank" rel="noopener">EMCC</a></h3><p class="en">Hotels, hospitals, palaces and towers in Iraq, Jordan and the Gulf.</p><p class="ar">فنادق ومستشفيات وقصور وأبراج في العراق والأردن والخليج.</p></li>
         <li><span class="yr"><span class="en">Earlier</span><span class="ar">قبل ذلك</span></span><h3 class="en">MEP design and site engineering</h3><h3 class="ar">تصميم MEP وهندسة الموقع</h3><p class="en">Including Qatar's Al Thumama and Ras Abu Aboud stadiums.</p><p class="ar">من بينها استادا الثمامة وراس أبو عبود في قطر.</p></li>
       </ol>
+      </div>
     </div>
   </div>
 </section>
