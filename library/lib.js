@@ -6,6 +6,7 @@ window.LIB = {
   PRICE: "$50",
   WHATSAPP: "962790864380",        // subscriptions: CliQ / bank transfer, activated by hand
   BUY_URL: "https://wa.me/962790864380",
+  CARD_URL: "https://payhip.com/order?link=DGeLM&pricing_plan=Q4BkVKVdzw",  // Payhip checkout: card or PayPal, $50
   ADMIN_EMAIL: "mohammad1991baker@gmail.com",
 };
 
