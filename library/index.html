@@ -98,9 +98,10 @@
         <li><span class="en">Coming soon: HVAC and plumbing books, engineering calculators, and guides to Elite FIRE and HAP</span><span class="ar">قريباً: كتب مميزة بالتكييف (HVAC) والتمديدات الصحية (Plumbing)، حاسبات هندسية، وشروحات لبرامج Elite FIRE وHAP وغيرها</span></li>
       </ul>
       <div class="row">
-        <a class="btn" id="buyBtn" href="#"><span class="en">Subscribe</span><span class="ar">اشترك</span></a>
+        <a class="btn cardBtn" href="#" target="_blank" rel="noopener"><span class="en">Pay by card or PayPal</span><span class="ar">ادفع بالبطاقة أو PayPal</span></a>
+        <a class="btn ghost" id="buyBtn" href="#"><span class="en">Pay by CliQ (Jordan)</span><span class="ar">ادفع عن طريق CliQ (الأردن)</span></a>
       </div>
-      <p class="muted"><span class="en">Pay by CliQ to the alias <b dir="ltr">MYAB1991</b>, then press Subscribe to send me the transfer receipt and your account email on WhatsApp. Your account is activated as soon as the transfer arrives. Card payment is coming soon.</span><span class="ar">حوّل عن طريق CliQ على الاسم المستعار <b dir="ltr">MYAB1991</b>، وبعدين اكبس «اشترك» وابعتلي صورة الحوالة وإيميل حسابك على واتساب. بيتفعّل حسابك أول ما توصل الحوالة. الدفع بالبطاقة قريباً.</span></p>
+      <p class="muted"><span class="en"><b>Card or PayPal:</b> pay with the same email you use here; your year starts as soon as the payment goes through.<br><b>CliQ:</b> transfer to the alias <b dir="ltr">MYAB1991</b>, then send the receipt and your account email on WhatsApp; your account is activated as soon as the transfer arrives.</span><span class="ar"><b>بالبطاقة أو PayPal:</b> ادفع بنفس الإيميل اللي بتسجّل فيه هون، وسنتك بتبدأ أول ما يتم الدفع.<br><b>CliQ:</b> حوّل على الاسم المستعار <b dir="ltr">MYAB1991</b>، وابعت صورة الحوالة وإيميل حسابك على واتساب، وبيتفعّل حسابك أول ما توصل الحوالة.</span></p>
     </div>
   </section>
 
@@ -110,7 +111,8 @@
     <div id="noSub" class="card" hidden>
       <h2 id="noSubH"></h2>
       <p id="noSubP"></p>
-      <a class="btn" id="buyBtn2" href="#"><span class="en">Subscribe</span><span class="ar">اشترك</span></a>
+      <p class="row"><a class="btn cardBtn" href="#" target="_blank" rel="noopener"><span class="en">Pay by card or PayPal</span><span class="ar">ادفع بالبطاقة أو PayPal</span></a>
+      <a class="btn ghost" id="buyBtn2" href="#"><span class="en">Pay by CliQ (Jordan)</span><span class="ar">ادفع عن طريق CliQ (الأردن)</span></a></p>
     </div>
     <div id="books" class="books"></div>
     <p class="row" id="adminLink" hidden><a class="btn ghost" href="/library/admin.html"><span class="en">Dashboard</span><span class="ar">لوحة التحكم</span></a></p>
@@ -128,6 +130,7 @@
     ["buyBtn", "buyBtn2"].forEach(function (id) { const a = document.getElementById(id); a.href = "https://wa.me/" + LIB.WHATSAPP + "?text=" + encodeURIComponent(t); a.target = "_blank"; a.rel = "noopener"; });
   }
   setBuy("");
+  document.querySelectorAll(".cardBtn").forEach(function (a) { a.href = LIB.CARD_URL; });
   if (LIB.SUPABASE_URL.indexOf("__") === 0) { document.getElementById("setup").hidden = false; return; }
   const sb = libClient();
 
@@ -231,7 +234,7 @@
       const ar = LIBT("en", "ar") === "ar", toc = (b.toc && (b.toc[ar ? "ar" : "en"] || b.toc.en)) || [];
       const href = "/library/read.html?b=" + encodeURIComponent(b.slug) + "&preview=1";
       const w = document.createElement("div"); w.className = "bk";
-      const c = coverEl(b, i, toc, href);
+      const c = coverEl(b, i, toc, "/library/book.html?b=" + encodeURIComponent(b.slug));
       w.appendChild(c);
       const a = document.createElement("a"); a.className = "btn ghost small"; a.href = href; a.textContent = LIBT("Read the first pages free", "اقرأ أول الصفحات ببلاش");
       w.appendChild(a);
